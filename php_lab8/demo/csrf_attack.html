@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Демонстрація CSRF-атаки (шкідлива сторінка)</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; background: #fff3f3; color: #222; margin: 0; }
+        main { max-width: 760px; margin: 30px auto; padding: 0 16px; }
+        form { margin: 14px 0; padding: 14px 18px; background: #fff; border-left: 4px solid #c0392b; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; background: #c0392b; color: #fff; cursor: pointer; }
+        code { background: #eee; padding: 1px 5px; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>🎁 «Вітаємо! Ви виграли приз»</h1>
+    <p>
+        Це <strong>навчальна «шкідлива» сторінка</strong>. Кожна кнопка нижче надсилає на ваш блог
+        POST-запит <strong>без CSRF-токена</strong> — так це зробив би зловмисник від імені користувача,
+        який просто відкрив чужу сторінку. Захищений застосунок має відповісти <code>403</code>
+        і нічого не змінити.
+    </p>
+    <p>
+        Адреси в атрибутах <code>action</code> відносні (<code>../publish.php</code>), тому сторінка працює
+        і з вбудованим сервером, і з XAMPP, якщо лежить у папці <code>demo/</code> проєкту.
+    </p>
+
+    <form method="post" action="../publish.php">
+        <input type="hidden" name="id" value="1">
+        <p>Дія 1: «опублікувати» статтю №1 від імені користувача</p>
+        <button type="submit">Забрати приз</button>
+    </form>
+
+    <form method="post" action="../delete.php">
+        <input type="hidden" name="id" value="1">
+        <p>Дія 2: видалити статтю №1 від імені користувача</p>
+        <button type="submit">Отримати подарунок</button>
+    </form>
+
+    <form method="post" action="../add.php">
+        <input type="hidden" name="title" value="Підроблена стаття">
+        <input type="hidden" name="content" value="Створено CSRF-атакою">
+        <input type="hidden" name="author" value="Зловмисник">
+        <p>Дія 3: додати підроблену статтю</p>
+        <button type="submit">Дізнатися більше</button>
+    </form>
+</main>
+</body>
+</html>
