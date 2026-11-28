@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Блог — навантаження та оптимізація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Блог / CMS: навантаження та оптимізація</h1>
+
+        <p class="muted">
+            Сторінка запускає сценарії API до й після оптимізації та показує час на сервері (microtime),
+            повний час запиту в браузері, пікову пам'ять і кількість SQL-запитів.
+            Перед замірами згенеруйте дані: <code>php seed.php</code>.
+        </p>
+
+        <div id="message"></div>
+
+        <!-- Сценарії -->
+        <h2 class="section-title">Сценарії</h2>
+        <div class="toolbar-buttons">
+            <button type="button" class="btn btn-light" data-scenario="list_slow">Список: N+1</button>
+            <button type="button" class="btn btn-light" data-scenario="list_fast">Список: GROUP BY</button>
+            <button type="button" class="btn btn-light" data-scenario="recent_slow">Останні 5: без кешу</button>
+            <button type="button" class="btn btn-light" data-scenario="recent_fast">Останні 5: з кешем</button>
+            <button type="button" class="btn" id="run-all">Запустити всі</button>
+            <button type="button" class="btn btn-light" id="clear-results">Очистити таблицю</button>
+        </div>
+
+        <!-- Результати замірів -->
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Сценарій</th>
+                        <th class="num">Рядків</th>
+                        <th class="num">Сервер, мс</th>
+                        <th class="num">Повний, мс</th>
+                        <th class="num">Пам'ять, МБ</th>
+                        <th class="num">SQL</th>
+                        <th>Кеш</th>
+                        <th class="num">Розмір, КБ</th>
+                    </tr>
+                </thead>
+                <tbody id="results"></tbody>
+            </table>
+        </div>
+
+        <section class="summary" id="summary">
+            <h2>Підсумок</h2>
+            <p class="muted">Запустіть сценарії «Список: N+1» і «Список: GROUP BY», щоб побачити порівняння.</p>
+        </section>
+
+        <!-- Останні статті -->
+        <h2 class="section-title">Останні статті (listRecent)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Заголовок</th>
+                    <th>Автор</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody id="recent">
+                <tr class="state-row"><td colspan="4">Запустіть сценарій «Останні 5».</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Інвалідація кешу -->
+        <h2 class="section-title">Інвалідація кешу</h2>
+        <p class="muted">
+            Кеш «Останні 5» живе 60 с, а також скидається при зміні даних. Натисніть кнопку,
+            а потім знову запустіть «Останні 5: з кешем» — результат має бути <code>miss</code>.
+        </p>
+        <button type="button" class="btn" id="create-article">Створити тестову статтю</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
