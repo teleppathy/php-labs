@@ -55,51 +55,29 @@ practicum07/
 cd php_lab7
 php seed.php 2000
 ```
-
-   У XAMPP, якщо `php` не додано до PATH: `C:\xampp\php\php.exe seed.php 2000`. Або відкрити в браузері: `http://localhost/practicum07/seed.php?count=2000`.
+Або відкрити в браузері: `http://localhost/php_lab7/seed.php?count=2000`.
 
 4. Переконатися, що скрипт вивів кількість статей і авторів (разом із 6 початковими статтями має вийти 2006 рядків і 40–43 автори).
+   ```
+   Додано тестових статей: 2000
+   Усього статей у таблиці: 2006
+   Унікальних авторів: 40
+   Очікувана кількість SQL-запитів у режимі slow (N+1): 2007
 
 ## Як запустити локально
 
-### Спосіб 1. Через вбудований сервер PHP
+### Через XAMPP (Apache)
 
-1. Розпакувати архів і відкрити папку `practicum07` у VS Code.
-2. Запустити MySQL (наприклад, через XAMPP), створити базу й дані (див. вище) та переконатися, що розширення `pdo_mysql` увімкнено (`php -m | findstr pdo` у Windows, `php -m | grep pdo` у Linux/macOS).
-3. У терміналі перейти до папки проєкту:
-
-```
-cd practicum07
-```
-
-4. Запустити локальний сервер PHP:
-
-```
-php -S localhost:8000
-```
-
-5. Відкрити у браузері:
-
-```
-http://localhost:8000/index.html
-```
-
-> Вбудований сервер за замовчуванням обробляє запити по одному, тому для навантажувального тесту `ab -c 20` він менш показовий, ніж Apache. Для замірів краще використовувати Спосіб 2.
-
-### Спосіб 2. Через XAMPP (Apache)
-
-1. Скопіювати папку проєкту в каталог `htdocs` у папці XAMPP (наприклад, `<шлях до XAMPP>\htdocs\practicum07`).
+1. Скопіювати папку проєкту в каталог `htdocs` у папці XAMPP (наприклад, `<шлях до XAMPP>\htdocs\php_lab7`).
 2. Запустити `xampp-control.exe` і натиснути **Start** навпроти модулів **Apache** та **MySQL**.
-3. Створити базу й дані (див. розділ «Підготовка бази даних і даних»).
+3. Створити базу й дані.
 4. Відкрити у браузері:
 
 ```
-http://localhost/practicum07/
+http://localhost/php+lab7/
 ```
 
 ## Хід експерименту
-
-Усі заміри бажано робити на одних і тих самих даних і повторювати по 3–5 разів (перший запит «прогріває» PHP і MySQL, його краще не враховувати).
 
 1. **Базова лінія (профілювання, крок 1).** Відкрити `http://localhost/practicum07/api.php?resource=articles&mode=slow&profile=1` і записати `time_ms` та `peak_memory_mb` з блоку `meta`; те саме видно в таблиці на `index.html` та в `error_log` Apache.
 2. **ab «як є» (крок 2).** Видалити індекс, якщо він є (`DROP INDEX idx_articles_author ON articles;`), і виконати `bench.bat http://localhost/practicum07 noindex` (на Linux/macOS — `./bench.sh http://localhost noindex`). Скрипт запускає `ab -n 200 -c 20` для всіх чотирьох сценаріїв і виводить `Requests per second`, `Time per request` та `Failed requests`; повні результати лежать у `results/noindex_*.txt`. Для базової лінії береться сценарій `list_slow`.
